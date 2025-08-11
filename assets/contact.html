@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact — adrianfreeman.dev</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .contact-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .profile-img {
+      width: 200px;
+      height: auto;
+      border-radius: 50%;
+    }
+    .linkedin-icon {
+      width: 40px;
+      height: 40px;
+      vertical-align: middle;
+    }
+    .contact-links {
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="menu"></div>
+
+    <main class="content">
+      <div class="contact-wrapper">
+        
+        <!-- Left side: text + LinkedIn -->
+        <div class="contact-info">
+          <h1>Contact Me</h1>
+          <p>
+            Email:
+            <a href="mailto:adrianfree01@gmail.com">adrianfree01@gmail.com</a>
+          </p>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/adrian-freeman-91b289243/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Adrian Freeman on LinkedIn">
+              <img src="/linkedin.png" alt="LinkedIn" class="linkedin-icon" loading="lazy">
+            </a>
+          </div>
+        </div>
+
+        <!-- Right side: your photo -->
+        <img src="/adrianPhoto.jpg"
+             alt="Photo of Adrian Freeman"
+             class="profile-img"
+             loading="lazy">
+      </div>
+    </main>
+  </div>
+
+  <script>
+    fetch("/menu.html")
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("menu").innerHTML = html;
+      })
+      .catch(err => console.error("Failed to load menu:", err));
+  </script>
+</body>
+</html>

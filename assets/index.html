@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>adrianfreeman.dev</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <div id="menu"></div>
+
+    <main class="content">
+      <p>Welcome to my website!  This site is hosted on a Raspberry Pi 4B using a custom-built HTTP server written in C, served via Podman.</p>
+    </main>
+  </div>
+
+  <script>
+    fetch("/menu.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("menu").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

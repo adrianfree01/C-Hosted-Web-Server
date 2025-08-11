@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About — adrianfreeman.dev</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .about-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .profile-img {
+      width: 200px;
+      height: auto;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="menu"></div>
+
+    <main class="content">
+      <div class="about-wrapper">
+        
+        <!-- Left side: About text -->
+        <div class="about-text">
+          <h1>About Me</h1>
+          <p>
+            <!-- Replace with your actual about content -->
+            I’m Adrian Freeman, a Computer Science student specializing in cybersecurity,
+            with a passion for building and hosting my own web services.  
+            This site runs on a Raspberry Pi 4B with a custom HTTP server I wrote in C, 
+            served via Podman.
+          </p>
+        </div>
+
+        <!-- Right side: your photo -->
+        <img src="/adrianPhoto.jpg"
+             alt="Photo of Adrian Freeman"
+             class="profile-img"
+             loading="lazy">
+      </div>
+    </main>
+  </div>
+
+  <script>
+    fetch("/menu.html")
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("menu").innerHTML = html;
+      })
+      .catch(err => console.error("Failed to load menu:", err));
+  </script>
+</body>
+</html>

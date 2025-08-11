@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  cweb:
+    build: .
+    ports:
+      - "443:443"
+    volumes:
+      - ./assets:/app/assets:ro
+      - /home/adrian/certs/adrianfreeman.dev:/app/certs:ro
+
+    restart: unless-stopped
+    command: ./tcpServer
